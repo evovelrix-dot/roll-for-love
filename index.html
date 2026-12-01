@@ -1147,6 +1147,11 @@ SHOP.splice(SHOP.findIndex(x=>x.id==='bag')+1,0,{id:'appr',n:'Appraisal',d:'ever
 /* ================= state ================= */
 const fresh=()=>({v:5,shards:0,dust:0,tickets:1,level:1,exp:0,P:0,skills:{},pt:{},owned:{},equip:{},arts:{},artEq:[],crafted:{},bless:{},inv:{},buffs:{},stat:null,autoOwned:false,bagUp:0,rolls:0,pity:0,life:{},almost:{},stats:{},ach:{},mail:[],mailNext:30,mailSeq:0,daily:{last:'',streak:0,claimed:''},special:{},phase:'play',won:false,lastRoll:false,tries:0,ng:0,meta:{ends:0},ngIntro:false,offer:null});
 let G=fresh();
+/* one-time global reset: clears every saved profile/progress/leaderboard login once per WIPE id */
+(()=>{const WIPE='w20261130';try{if(localStorage.getItem('rfl_wipe')===WIPE)return;
+ Object.keys(localStorage).forEach(k=>{if(k.indexOf('rfl')===0&&k!=='rfl_wipe')localStorage.removeItem(k)});
+ try{sessionStorage.removeItem('rfl_boot')}catch(e){}
+ localStorage.setItem('rfl_wipe',WIPE)}catch(e){}})();
 let PROF={list:[],cur:null};try{PROF=JSON.parse(localStorage.getItem('rfl5_profiles')||'null')||PROF}catch(e){}
 let P=PROF.list.find(p=>p.id===PROF.cur)||null;
 if(P){try{const d=JSON.parse(localStorage.getItem('rfl5_'+P.id)||'null');if(d)G=Object.assign(fresh(),d)}catch(e){}}
