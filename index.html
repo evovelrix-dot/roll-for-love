@@ -848,8 +848,8 @@ function flatHit(){if(S.force){S.force=false;return true}for(;;){if(fbi+3>fb.len
 const TIER={COMMON:'#c6c9cf',UNCOMMON:'#8fe3c0',RARE:'#5fb2ff',EPIC:'#b48cff',LEGENDARY:'#ffc861',MYTHIC:'#ff7aa8',DIVINE:'#ffffff',CELESTIAL:'#9ad0ff',ETERNAL:'#ffffff','???':'#e6e8ec',SECRET:'#ffb0c8',GLITCH:'#2de1ff',COSMIC:'#9ad0ff',SUPREME:'#ffc861',ASTRAL:'#d8b4ff',HOLY:'#fff4d6',GODLY:'#ffd36b',BLESSING:'#ffe3a3'};
 const ALONE={id:'alone',n:'Alone',o:1,v:1,t:'COMMON'};
 const POOL=[
- {id:'read',n:'Left on Read',o:5,v:2,t:'UNCOMMON'},
- {id:'ghost',n:'Ghosted',o:10,v:3,t:'UNCOMMON'},
+ {id:'read',n:'Left on Read',o:7,v:2,t:'UNCOMMON'},
+ {id:'ghost',n:'Ghosted',o:14,v:3,t:'UNCOMMON'},
  {id:'talk',n:'Talking Stage (Forever)',o:25,v:5,t:'RARE'},
  {id:'bread',n:'Breadcrumbed',o:50,v:8,t:'RARE'},
  {id:'situ',n:'Situationship',o:100,v:12,t:'RARE'},
@@ -907,8 +907,9 @@ const PT=[
  {id:'pr1',b:0,n:'Multitask',max:4,c:25,req:['pt1',2],per:'+1 roll per press'},
  {id:'pa1',b:0,n:'Open Heart',max:2,c:60,req:['pr1',1],per:'+1 artifact slot'},
  {id:'pw1',b:1,n:'Deep Pockets',max:5,c:4,per:'+500 storage'},
- {id:'pw2',b:1,n:'Auto-Sell',max:1,c:6,req:['pw1',1],per:'overflow Alone sells itself'},
+ {id:'pw2',b:1,n:'Auto-Sell',max:1,c:6,req:['pw1',1],per:'sells your whole Alone bag every 30 seconds'},
  {id:'pw3',b:1,n:'Head Start',max:3,c:8,req:['pw2',1],per:'start runs with shards + Auto'},
+ {id:'pw5',b:1,n:'Warehouse',max:5,c:12,req:['pw1',3],per:'+1,000 storage'},
  {id:'pw4',b:1,n:'Stardust Tax',max:5,c:10,req:['pw3',1],per:'+20% stardust per prestige'},
  {id:'pm1',b:2,n:'Auto Roller II',max:1,c:6,per:'auto rolls 2× faster'},
  {id:'pm2',b:2,n:'Old Habits',max:5,c:6,req:['pm1',1],per:'+5 skill points'},
@@ -940,18 +941,15 @@ const SHOP=[
  {id:'p10',n:'Luck Potion ×10',d:'×10 luck for 100 rolls',c:1500,t:'LEGENDARY',b:['luck',10,100]},
  {id:'p25',n:'Luck Potion ×25',d:'×25 luck for 100 rolls',c:12000,t:'MYTHIC',b:['luck',25,100]},
  {id:'p100',n:'Luck Potion ×100',d:'×100 luck for 200 rolls',c:250000,t:'DIVINE',b:['luck',100,200]},
- {id:'sp',n:'Spiral Potion',d:'+10% bonus-spin chance for 300 rolls',c:20000,t:'EPIC',b:['spin',.1,300]},
- {id:'xp3',n:'EXP Potion ×3',d:'×3 EXP for 500 rolls',c:10000,t:'RARE',b:['exp',3,500]},
- {id:'gr5',n:'Greed Potion ×5',d:'×5 sell value for 500 rolls',c:300000,t:'LEGENDARY',b:['greed',5,500]},
- {id:'rp2',n:'Roll Potion ×2',d:'×2 rolls per press for 300 rolls',c:50000,t:'EPIC',b:['roll',2,300]},
- {id:'rp3',n:'Roll Potion ×3',d:'×3 rolls per press for 500 rolls',c:2e6,t:'MYTHIC',b:['roll',3,500]},
- {id:'r100',n:'100 Rolls',d:'instant. bonus spins included.',c:120,t:'UNCOMMON',pack:100,lbl:'×100'},
- {id:'r1k',n:'1,000 Rolls',d:'instant. bonus spins included.',c:1100,t:'RARE',pack:1000,lbl:'×1K'},
- {id:'r10k',n:'10,000 Rolls',d:'instant. bonus spins included.',c:10000,t:'EPIC',pack:1e4,lbl:'×10K'},
- {id:'r100k',n:'100,000 Rolls',d:'instant. bonus spins included.',c:95000,t:'LEGENDARY',pack:1e5,lbl:'×100K'},
- {id:'r1m',n:'1,000,000 Rolls',d:'one million chances. statistically, Alone.',c:900000,t:'MYTHIC',pack:1e6,lbl:'×1M'},
- {id:'tix',n:'Wheel Ticket',d:'one spin of the jackpot wheel',c:120,t:'EPIC',icon:'i-tix'},
- {id:'bag',n:'+100 Storage',d:'more room for more Alone',c:0,t:'UNCOMMON',icon:'i-bag'}];
+ {id:'p500',n:'Luck Potion ×500',d:'×500 luck for 300 rolls',c:5e7,t:'CELESTIAL',b:['luck',500,300]},
+ {id:'sp',n:'Spiral Potion',d:'+10% bonus-spin chance for 300 rolls (bonus spin = a free extra roll)',c:2e6,t:'EPIC',b:['spin',.1,300]},
+ {id:'xp3',n:'EXP Potion ×3',d:'×3 EXP for 500 rolls',c:1e6,t:'RARE',b:['exp',3,500]},
+ {id:'rp2',n:'Roll Potion ×2',d:'×2 rolls per press for 300 rolls',c:5e6,t:'EPIC',b:['roll',2,300]},
+ {id:'rp3',n:'Roll Potion ×3',d:'×3 rolls per press for 500 rolls',c:2e8,t:'MYTHIC',b:['roll',3,500]},
+ {id:'rp5',n:'Roll Potion ×5',d:'×5 rolls per press for 800 rolls',c:5e9,t:'CELESTIAL',b:['roll',5,800]},
+ {id:'gr5',n:'Greed Potion ×5',d:'×5 sell value for 500 rolls',c:5e7,t:'LEGENDARY',b:['greed',5,500]},
+ {id:'gr25',n:'Greed Potion ×25',d:'×25 sell value for 500 rolls',c:1e9,t:'ETERNAL',b:['greed',25,500]},
+ {id:'bag',n:'+100 Storage',d:'+100 storage, for Alone and everything else',c:0,t:'UNCOMMON',icon:'i-bag'}];
 const DUSTSHOP=[
  {id:'d_tix',n:'Ticket Bundle',d:'+5 wheel tickets',c:3,icon:'i-tix'},
  {id:'d_pot',n:'Potion of Delusion',d:'×1,000 luck for 250 rolls',c:30,icon:'i-flask',b:['luck',1000,250]},
@@ -963,8 +961,8 @@ const REC=[
  {id:'c2',tier:'COSMIC',n:'Comet of Mixed Signals',luck:2.5,shard:1.5,rolls:1,mats:{bread:300,bomb:20,friends:3},shards:5e4,cond:[['gs',3,'roll Ghosted 3 times in a row']]},
  {id:'c3',tier:'COSMIC',n:'Nova of Second Chances',luck:3,shard:1.5,rolls:1,mats:{situ:500,rebound:200,friends:10},shards:2e5,cond:[['P',5,'reach prestige 5']]},
  {id:'s1',tier:'SUPREME',n:'Crown of the Unchosen',luck:3,shard:2,rolls:1,mats:{toxic:5,cheat:1,uup:30},shards:1e6,gear:['he3'],cond:[['life','alone',1e6,'roll 1,000,000 Alone (lifetime)']]},
- {id:'s2',tier:'SUPREME',n:'Throne of Read Receipts',luck:3.3,shard:2,rolls:2,mats:{read:2e4,gas:20},shards:2e6,arts:['x3'],cond:[['P',3,'reach prestige 3']]},
- {id:'s3',tier:'SUPREME',n:'Sceptre of Silent Treatment',luck:3.5,shard:2,rolls:2,mats:{ghost:5e4,uup:200},shards:2e7,crafted:['c3'],cond:[['chain',256,'hit a ×256 bonus chain']]},
+ {id:'s2',tier:'SUPREME',n:'Throne of Read Receipts',luck:3.3,shard:2,rolls:2,mats:{read:10000,gas:20},shards:5e7,arts:['x3'],cond:[['P',3,'reach prestige 3']]},
+ {id:'s3',tier:'SUPREME',n:'Sceptre of Silent Treatment',luck:3.5,shard:2,rolls:2,mats:{ghost:16000,uup:200},shards:5e8,crafted:['c3'],cond:[['chain',256,'hit a ×256 bonus chain']]},
  {id:'a1',tier:'ASTRAL',n:'Astral Heartbreak Engine',luck:5,shard:3,rolls:2,mats:{narc:3,cheat:10},shards:5e7,crafted:['c1','c2'],cond:[['P',10,'reach prestige 10']]},
  {id:'a2',tier:'ASTRAL',n:'Void Where They Were',luck:4,shard:3,rolls:3,mats:{married:1,toxic:50},shards:1e8,crafted:['s1'],cond:[['chain',1024,'hit a ×1024 bonus chain']]},
  {id:'a3',tier:'ASTRAL',n:'Eclipse of Us',luck:6,shard:3,rolls:3,mats:{married:3,narc:10},shards:5e8,crafted:['s2','s3'],cond:[['P',15,'reach prestige 15']]},
@@ -975,6 +973,22 @@ const REC=[
  {id:'o2',tier:'GODLY',n:'Heart of Hera',luck:150,shard:10,fx:'sell value ×10',mats:{married:25},dust:5000,crafted:['h3','s1','s2','s3']},
  {id:'o3',tier:'GODLY',n:'Thread of the Moirai',luck:200,rollsX:3,fx:'rolls per press ×3',mats:{married:50,narc:200},crafted:['h1','h2','h3','a1','a2','a3'],cond:[['P',30,'reach prestige 30']]}];
 const CEL=['COSMIC','SUPREME','ASTRAL'];
+/* potions are crafted, never bought: real drops + shards that grow with your income, so they only save time */
+const PACKS=[
+ {id:'r100',n:'100 Rolls',pack:100,lbl:'×100',t:'UNCOMMON',ch:.9,mats:{read:15}},
+ {id:'r1k',n:'1,000 Rolls',pack:1000,lbl:'×1K',t:'RARE',ch:.7,mats:{ghost:20,talk:8}},
+ {id:'r10k',n:'10,000 Rolls',pack:1e4,lbl:'×10K',t:'EPIC',ch:.45,mats:{talk:30,bread:10}},
+ {id:'r100k',n:'100,000 Rolls',pack:1e5,lbl:'×100K',t:'LEGENDARY',ch:.25,mats:{bread:25,situ:10,rebound:3}},
+ {id:'r1m',n:'1,000,000 Rolls',pack:1e6,lbl:'×1M',t:'MYTHIC',ch:.1,mats:{situ:60,rebound:25,flag:8}}];
+const packRec=p=>({mats:p.mats,shards:Math.ceil(2.35*p.pack*evRoll()*discount())});
+function packCards(){return PACKS.map((p,k)=>{const r=packRec(p),rows=reqRows(r),ok=rows.every(x=>x.ok);
+ return `<div class="card holo one" style="--tc:${TIER[p.t]};--k:${k}"><span class="hb"></span><span class="hi"></span><span class="sh"></span><div><div class="ct" style="margin:0 0 5px">ROLL PACK</div><div class="cn" style="font-size:19px">${p.n}</div><div class="fx3" style="--tc:${TIER[p.t]}"><span>${p.lbl}</span><span>${Math.round(cChance('p_'+p.id,p.ch)*100)}% TO SUCCEED</span></div>
+ <div class="req">${rows.map(x=>`<div class="${x.ok?'ok':''}"><span>${x.t}</span><b>${x.h}</b></div>`).join('')}</div><button class="g-key g-key--holo" style="width:100%;height:46px" data-pcraft="${p.id}"${ok?'':' disabled'}>CRAFT · ${Math.round(cChance('p_'+p.id,p.ch)*100)}%</button></div></div>`}).join('')}
+async function craftPack(id,btn){const p=PACKS.find(x=>x.id===id);if(!p||S.crafting||S.busy)return;const r=packRec(p);if(!canCraft(r))return no(btn,'missing requirements');
+ const k='p_'+id,pc=cChance(k,p.ch);S.crafting=true;const ok=await craftRoll(pc,p.n.toUpperCase());S.crafting=false;
+ for(const m in r.mats)G.inv[m]=Math.max(0,(G.inv[m]|0)-matCost(r.mats[m]));G.shards=Math.max(0,G.shards-r.shards);G.stats.spent=(G.stats.spent||0)+r.shards;bump('#curS');
+ if(!ok){cFail(k);toast(`pack failed — materials and shards lost · next try ${Math.round(cChance(k,p.ch)*100)}%`);hud();save();if(S.sheet)renderSheet();return}
+ cFail(k,1);snd('buy');burstEl(btn,26,['#b48cff','#ff9cc0','#ffc861','#9ad0ff']);checkAch();hud();save();bulk(p.pack,0)}
 const BLESS=[
  {id:'venus',n:'Blessing of Venus',d:'luck ×1.5',max:10},
  {id:'hermes',n:'Blessing of Hermes',d:'+1 roll per press',max:10},
@@ -1043,7 +1057,6 @@ const DAILY=[{s:500},{t:2},{b:['luck',5,50]},{s:2000},{t:3},{d:5},{box:1}];
 Object.assign(TIER,{WITCH:'#9be37a',INFERNAL:'#ff4d4d',VOID:'#c9ccd2'});
 ARTS.push({id:'x13',n:'Aphrodite’s Mirror',m:18,c:4e5,t:'GODLY'},{id:'x14',n:'Feather of Eros',m:20,c:1e6,t:'GODLY'},{id:'x15',n:'Psyche’s Lamp',m:24,c:2.5e6,t:'GODLY'},{id:'x16',n:'Orb of Selene',m:30,c:6e6,t:'GODLY'},
  {id:'mw',n:'Witch’s Broom',m:20,rolls:1,src:'witch',t:'WITCH'},{id:'md',n:'Devil’s Horn',m:66,src:'devil',t:'INFERNAL'},{id:'mv',n:'Hollow Heart',m:50,rolls:2,src:'vessel',t:'VOID'});
-SHOP.splice(SHOP.findIndex(x=>x.id==='sp'),0,{id:'p500',n:'Luck Potion ×500',d:'×500 luck for 300 rolls',c:5e7,t:'CELESTIAL',b:['luck',500,300]});
 DUSTSHOP.splice(3,0,{id:'d_mad',n:'Potion of Madness',d:'×10,000 luck for 300 rolls',c:150,icon:'i-flask',b:['luck',1e4,300]},{id:'d_mul',n:'Elixir of Multitudes',d:'×10 rolls per press for 1,000 rolls',c:400,icon:'i-flask',b:['roll',10,1000]});
 MATS.echo={id:'echo',n:'Hollow Echo',v:0,t:'VOID'};ITEM.echo=MATS.echo;
 
@@ -1188,7 +1201,9 @@ const tileChance=()=>Math.min(.45,(evId()==='hotel'?.05:0)+.10+eff('spin')/100+.
 const chainCap=()=>madeT(['HOLY']).some(r=>r.cap)?4096:1024;
 const lvCap=()=>100*(G.P+1);
 const expReq=L=>Math.round((8+1.5*L)*Math.pow(1.2,Math.min(G.P,5))*Math.pow(1.55,Math.max(0,G.P-5)));
-const bagCap=()=>100+100*G.bagUp+eff('bag')+500*pv('pw1')+1000*bl('hestia');
+const bagCap=()=>150+100*G.bagUp+eff('bag')+500*pv('pw1')+1000*pv('pw5')+1000*bl('hestia');
+const matUsed=()=>POOL.reduce((a,d)=>a+(d.v?(G.inv[d.id]|0):0),0);
+const usedStore=()=>(G.inv.alone|0)+matUsed();
 const overluck=()=>{const L=luck();return L>PEAK?1+Math.log10(L/PEAK):1};
 const shardMult=()=>(1+eff('sell')/100)*eff('sellMul')*Math.pow(6,G.devilGreed|0)*craftShard()*gearSell()*Math.pow(1.5,bl('plutus'))*buff('greed')*Math.pow(2,ascN())*Math.pow(1.5,G.appr|0)*setSell()*(evId()==='single'?2:1)*(G.special.aph?10:1)*overluck();
 const expMult=()=>(evId()==='cuff'?2:1)*(1+eff('exp')/100)*eff('expMul')*Math.pow(1.5,bl('mnemo'))*buff('exp');
@@ -1199,7 +1214,10 @@ const pointsSpent=()=>WEB.reduce((a,s)=>a+(G.skills[s.id]|0)*s.c,0);
 const pointsFree=()=>pointsTotal()-pointsSpent();
 const ptCost=(n,r)=>Math.round(n.c*(r+1));
 const speed=()=>(1/(1+eff('speed')/100))*(S.fast?.15:1);
-const shopPrice=it=>it.id==='appr'?Math.ceil(1000*Math.pow(8,G.appr|0)*discount()):it.id==='bag'?Math.ceil(100*Math.pow(1.6,G.bagUp)*discount()):Math.ceil(it.c*discount());
+function evAt(L,sm){const Lc=Math.max(1,Math.min(L||1,PEAK)),R=rates(Lc),tc=R.tile,den=Math.max(1e-9,1-tc);let ev=R.alone/den;for(const d of DRAW)ev+=(R.qm.get(d)||0)/den*(d.fake?1:(d.v||0));
+ const K=Math.round(Math.log2(chainCap()));let em=0;for(let k=0;k<K;k++)em+=(1-tc)*Math.pow(2*tc,k);em+=Math.pow(tc,K)*Math.pow(2,K);return ev*em*sm}
+const evRoll=()=>evAt(luck(),shardMult());
+const shopPrice=it=>it.pack?Math.ceil(Math.max(it.c*discount(),1.5*it.pack*evRoll())):it.id==='appr'?Math.ceil(1000*Math.pow(8,G.appr|0)*discount()):it.id==='bag'?Math.ceil(100*Math.pow(1.6,G.bagUp)*discount()):Math.ceil(it.c*discount());
 const gearPrice=g=>Math.ceil(g.c*discount());
 const matCost=n=>Math.ceil(n*(1-.1*pv('pm3')));
 const nearChance=L=>Math.min(.3,.06+.02*Math.log10(Math.max(1,L)));
@@ -1246,7 +1264,7 @@ function no(btn,msg){if(btn){btn.classList.remove('no');void btn.offsetWidth;btn
 const rays=$('#rays');
 function raysOn(c){rays.className='on'+(c?' '+c:'')}function raysOff(){rays.className=''}
 const achQ=[];let achBusy=false;
-const rewTxt=r=>{const p=[];if(r.s)p.push('+'+fmt(r.s)+' shards');if(r.t)p.push('+'+r.t+' tickets');if(r.d)p.push('+'+r.d+' stardust');return p.length?' · '+p.join(' · '):''};
+const rewTxt=r=>{const p=[];if(r.s)p.push('+'+fmt(r.s)+' shards');if(r.t)p.push('+'+r.t+' tickets');if(r.d)p.push('+'+r.d+' stardust');if(r.a)p.push('+'+fmt(r.a)+' Alone');return p.length?' · '+p.join(' · '):''};
 async function achShow(){if(achBusy)return;achBusy=true;while(achQ.length){const a=achQ.shift(),el=$('#ach');
  el.innerHTML=`<div class="card holo two" style="--tc:#ffc861"><span class="hb"></span><span class="hi"></span><span class="sh"></span><div class="cap" style="--tc:#ffc861">${ic('i-dust','')}</div><div><div class="ct" style="margin:0 0 5px">ACHIEVEMENT UNLOCKED</div><div class="cn">${a[1]}</div><div class="cd">${a[2]}${rewTxt(a[4])}</div></div></div>`;
  el.classList.add('on');burst(innerWidth/2,60,18,['#ffc861','#fff','#b48cff']);await wait(2600);el.classList.remove('on');await wait(500)}achBusy=false}
@@ -1352,10 +1370,15 @@ function addExp(x){const cap=lvCap(),before=G.level;G.exp+=x;
  while(G.level<cap&&G.exp>=expReq(G.level)){G.exp-=expReq(G.level);G.level++;G.shards+=5*G.level;if(G.level%10===0)G.tickets++}
  if(G.level>=cap)G.exp=Math.min(G.exp,expReq(G.level));return G.level-before}
 function tickBuffs(n){G.mstack=(G.mstack||[]).filter(x=>(x.left-=n)>0);if(G.debuff){G.debuff.left-=n;if(G.debuff.left<=0)G.debuff=null}for(const k in G.buffs){const b=G.buffs[k];if(!b)continue;b.left-=n;if(b.left<=0){delete G.buffs[k];toast(BUFF[k].toLowerCase()+' potion wore off')}}}
-function apply(o){let xp=0,lost=0,sold=0;const cap=bagCap();
+function apply(o,so){let xp=0,lost=0,sold=0,aloneK=0;const pend=[];
  for(const id in o.c){const k=o.c[id],d=ITEM[id];G.life[id]=(G.life[id]|0)+k;xp+=xpOf(d)*k;
-  if(id==='alone'){const space=Math.max(0,cap-(G.inv.alone|0)),kept=Math.min(k,space);G.inv.alone=(G.inv.alone|0)+kept;if(k>kept){if(pv('pw2')){sold+=k-kept;G.shards+=(k-kept)*sellVal(ALONE)}else lost+=k-kept}}
+  if(id==='alone')aloneK=k;
+  else if(POOL.includes(d)&&d.v)pend.push([d,k]);
   else G.inv[id]=(G.inv[id]|0)+k}
+ {let room=Math.max(0,bagCap()-usedStore());pend.sort((x,y)=>y[0].o-x[0].o);
+  for(const [d,k] of pend){const keep=Math.min(k,room),ex=k-keep;room-=keep;G.inv[d.id]=(G.inv[d.id]|0)+keep;if(ex>0){const g=ex*sellVal(d);G.shards+=g;G.meta.soldT=(G.meta.soldT||0)+g;sold+=ex}}
+  const keep=Math.min(aloneK,room),ex=aloneK-keep;G.inv.alone=(G.inv.alone|0)+keep;
+  if(ex>0){if(so){const g=ex*sellVal(ALONE);G.shards+=g;G.meta.soldT=(G.meta.soldT||0)+g;sold+=ex}else{lost+=ex;parcel(ex)}}}
  if(o.petals){G.inv.petal=(G.inv.petal|0)+o.petals;G.shards+=o.aphShards}
  if(o.glitch){G.inv.static=(G.inv.static|0)+o.glitch;G.stat={left:200}}
  if(o.refused){G.inv.det=(G.inv.det|0)+o.refused;G.stats.refused=(G.stats.refused|0)+o.refused}
@@ -1377,7 +1400,7 @@ function endFX(){reel.classList.remove('boost');stage.classList.remove('charged'
 function summary(o,R){const ent=Object.entries(o.c).sort((a,b)=>ITEM[b[0]].o-ITEM[a[0]].o).slice(0,4);
  return `<div class="pl">×${short(R)} ROLLS${o.bestChain>1?' · BEST CHAIN ×'+o.bestChain:''}</div><div class="plist">${ent.map(([id,k])=>`<i style="color:${TIER[ITEM[id].t]}">${ITEM[id].n}</i> ×${short(k)}`).join('<br>')}${o.lure?`<br><span style="color:#ff9cc0">almost <i>${o.lure.n}</i>${o.almost>1?' ×'+short(o.almost):''}</span>`:''}</div>`}
 async function press(fast){
- if(S.busy||S.ended||S.boss)return;S.lastPress=Date.now();if(G.won&&!G.lastRoll)return tlRoll(fast);if(G.lastRoll&&!G.won)return lastRoll();if(storageFull()){no($('#roll'),'storage full — sell your Alone to keep rolling');if(S.auto){S.auto=false;hud()}return}S.busy=true;{const hr=new Date().getHours();if(hr>=2&&hr<4)G.stats.night=1}
+ if(S.busy||S.ended||S.boss)return;S.lastPress=Date.now();if(G.won&&!G.lastRoll)return tlRoll(fast);if(G.lastRoll&&!G.won)return lastRoll();if(storageFull()){if(S.auto&&pv('pw2')&&(G.inv.alone|0)>0)return;no($('#roll'),pv('pw2')?`bag full — auto-sell in ${Math.max(1,Math.ceil(((S.asAt||0)-Date.now())/1000))}s`:'storage full — sell your Alone to keep rolling');if(S.auto){S.auto=false;hud()}return}S.busy=true;{const hr=new Date().getHours();if(hr>=2&&hr<4)G.stats.night=1}
  const R=rollsPer();RT=rates(luck());
  if(!G.ng&&luckBase()>=PEAK&&!S.luckOverride)S.force=true; /* run one: at the peak, fate takes the roll */
  if(!G.ng&&S.luckOverride>=PEAK)S.force=true;
@@ -1398,7 +1421,7 @@ async function press(fast){
  else if(!res.up){me.classList.add('dim');setTimeout(()=>me.classList.remove('dim'),700);if(S.event&&!fast)pop('<div class="pm">missed.</div>',900)}
  if(res.ph&&!fast&&R===1)pop(`<div class="pl">PITY REACHED</div><div class="ps">guaranteed:</div><div class="ps">Alone</div>${eff('pity')?'<div class="pl">+1 WHEEL TICKET</div>':''}`,2200);
  if(disc){showSingle(target);if(!fast)pop(`<div class="pl">NEW DISCOVERY</div><div class="ps" style="color:${TIER[target.t]}">${target.n}</div><div class="pl">${target.t} · 1 IN ${oneIn(qOf(target))} · NOW IN YOUR CODEX</div>`,2200);else toast('new discovery: '+target.n)}
- if(res.lost&&!fast)toast(`storage full — ${fmt(res.lost)} Alone didn’t fit`);
+ if(res.lost&&!fast)toast(`bag full — ${fmt(res.lost)} Alone sent to your mail`);
  if(!fast&&R===1&&target===ALONE&&!slip&&(G.rolls===10||G.rolls%60===0))tip();
  endFX();hud();save();
  if(o.refused){if(Date.now()>S.cool.ref){S.cool.ref=Date.now()+30000;await refused(o.refused)}else toast(`??? refused the end ×${o.refused} · +${o.refused} Determination`)}
@@ -1414,11 +1437,11 @@ async function bulk(n,price){
  if(S.ended)return;while(S.busy)await wait(40);S.busy=true;const was=S.auto;S.auto=false;hud();
  pop(`<div class="pl">ROLLING</div><div class="pb" id="bn">0</div><div class="pl">OF ${fmt(n)}</div>`,0);
  RT=rates(luck());if(!G.ng&&luckBase()>=PEAK)S.force=true;let o=blank();
- while(o.done<n&&!o.swl){if(!pv('pw2')&&(G.inv.alone|0)+(o.c.alone||0)>=bagCap())break;merge(o,runRolls(Math.min(!pv('pw2')?Math.max(1,Math.ceil((bagCap()-(G.inv.alone|0)-(o.c.alone||0))/1.2)):25000,n-o.done)));const el=$('#bn');if(el)el.textContent=fmt(o.done);await wait(16)}
+ while(o.done<n&&!o.swl){merge(o,runRolls(Math.min(25000,n-o.done)));const el=$('#bn');if(el)el.textContent=fmt(o.done);await wait(16)}
  if(o.swl){$('#pop').innerHTML='';closeSheet();apply(o);await spinTo(SWL,false,false);save(true);return ending()}
  if(o.done<n&&price){const ref=Math.floor(price*(1-o.done/n));G.shards+=ref;toast(`storage full · pack stopped at ${fmt(o.done)} · refunded ${short(ref)}`)}
- const res=apply(o);wxPress(o);fpTick(o.spins);showSingle(o.best||ALONE);ping();hud();save();
- pop(`<div class="pl">×${fmt(n)} ROLLS · BEST CHAIN ×${o.bestChain}</div><div class="plist">${Object.entries(o.c).sort((a,b)=>ITEM[b[0]].o-ITEM[a[0]].o).slice(0,6).map(([id,k])=>`<i style="color:${TIER[ITEM[id].t]}">${ITEM[id].n}</i> ×${short(k)}`).join('<br>')}${o.lure?`<br><span style="color:#ff9cc0">almost <i>${o.lure.n}</i> ×${short(o.almost)}</span>`:''}</div>${res.up?`<div class="pl" style="margin-top:8px">+${res.up} LEVELS</div>`:''}${res.lost?`<div class="pl" style="color:#ff9cc0;margin-top:6px">${short(res.lost)} ALONE LOST · STORAGE FULL</div>`:res.sold?`<div class="pl" style="margin-top:6px">${short(res.sold)} AUTO-SOLD</div>`:''}${o.petals?`<div class="pl" style="color:#ffb0c8;margin-top:6px">+${o.petals} ROSE PETALS</div>`:''}${o.glitch?`<div class="pl" style="color:#2de1ff;margin-top:6px">+${o.glitch} STATIC SHARDS</div>`:''}${o.refused?`<div class="pl" style="margin-top:6px">??? REFUSED THE END ×${o.refused}</div>`:''}`,3400);
+ const res=apply(o,true);wxPress(o);fpTick(o.spins);showSingle(o.best||ALONE);ping();hud();save();
+ pop(`<div class="pl">×${fmt(n)} ROLLS · BEST CHAIN ×${o.bestChain}</div><div class="plist">${Object.entries(o.c).sort((a,b)=>ITEM[b[0]].o-ITEM[a[0]].o).slice(0,6).map(([id,k])=>`<i style="color:${TIER[ITEM[id].t]}">${ITEM[id].n}</i> ×${short(k)}`).join('<br>')}${o.lure?`<br><span style="color:#ff9cc0">almost <i>${o.lure.n}</i> ×${short(o.almost)}</span>`:''}</div>${res.up?`<div class="pl" style="margin-top:8px">+${res.up} LEVELS</div>`:''}${res.lost?`<div class="pl" style="color:#ff9cc0;margin-top:6px">${short(res.lost)} ALONE SENT TO MAIL · BAG FULL</div>`:res.sold?`<div class="pl" style="margin-top:6px">${short(res.sold)} AUTO-SOLD</div>`:''}${o.petals?`<div class="pl" style="color:#ffb0c8;margin-top:6px">+${o.petals} ROSE PETALS</div>`:''}${o.glitch?`<div class="pl" style="color:#2de1ff;margin-top:6px">+${o.glitch} STATIC SHARDS</div>`:''}${o.refused?`<div class="pl" style="margin-top:6px">??? REFUSED THE END ×${o.refused}</div>`:''}`,3400);
  if(res.up)burst(innerWidth/2,innerHeight*.45,30);
  S.busy=false;if(S.sheet)renderSheet();if(was)setAuto(true)}
 
@@ -1551,18 +1574,18 @@ function shopHTML(){
  let h=`<h2>SHOP</h2>${balHTML()}${segHTML(['sell','items','gear','stardust'],S.tab,'tab')}`;
  if(S.tab==='sell'){const cap=bagCap(),a=G.inv.alone|0,v=sellVal(ALONE);
   const mats=POOL.filter(p=>G.inv[p.id]>0).concat(G.inv.friends?[MATS.friends]:[]);
-  h+=`<div class="meter"><span>ALONE STORAGE</span><span>${fmt(a)} / ${fmt(cap)}</span></div><div class="mbar${a>=cap?' full':''}"><i style="width:${Math.min(100,a/cap*100)}%"></i></div>
+  h+=`<div class="meter"><span>STORAGE · ALONE + DROPS</span><span>${fmt(usedStore())} / ${fmt(cap)}</span></div><div class="mbar${usedStore()>=cap?' full':''}"><i style="width:${Math.min(100,usedStore()/cap*100)}%"></i></div>
   <div class="cap3"><button class="g-key" data-sell="alone:100">SELL 100<small>+${short(Math.min(100,a)*v)}</small></button><button class="g-key g-key--gold" data-sell="alone:all">SELL ALL ALONE<small>+${short(a*v)}</small></button><button class="g-key g-key--rose" data-sell="everything">SELL EVERY DROP<small>keeps nothing</small></button></div>
   <p class="note">Alone is worth ${fmtM(v)} shard${v===1?'':'s'}. bad drops are worth more — and the forge needs them.</p><div class="inv">`+
   mats.map(d=>`<div class="ir" style="--tc:${TIER[d.t]}"><span class="rn">${d.n}<small>${ic('i-shard')} ${fmtM(sellVal(d))} EACH</small></span><span class="rc">×${short(G.inv[d.id])}</span><button class="g-key" data-sell="${d.id}:all">SELL ALL</button></div>`).join('')+'</div>'+(mats.length?'':'<p class="note">no bad drops yet. give it time. they always come.</p>')}
  else if(S.tab==='items'){h+='<div class="list">'+SHOP.map((it,k)=>{const p=shopPrice(it),own=(it.id==='auto'&&G.autoOwned)||(it.id==='appr'&&(G.appr|0)>=8);
   const icon=it.b?ic('i-flask',''):it.pack?`<b>${it.lbl}</b>`:ic(it.icon,'');
   const btn=own?'<button class="g-key buy" disabled>OWNED</button>':`<button class="g-key g-key--primary buy${G.shards<p?' poor':''}" data-buy="${it.id}">${costHTML(p)}</button>`;
-  return card({k,tc:TIER[it.t],icon,name:it.n,desc:it.id==='appr'?`level ${G.appr|0}/8 · sell value ×${fmtM(Math.pow(1.5,G.appr|0))} now`:it.id==='bag'?`storage is ${fmt(bagCap())}`:it.b?it.d.replace(/\d[\d,]* rolls/,m=>fmt(buffLen(+m.split(' ')[0].replace(/,/g,'')))+' rolls'):it.d,tier:it.t,btn})}).join('')+'</div>'}
+  return card({k,tc:TIER[it.t],icon,name:it.n,desc:it.id==='appr'?`level ${G.appr|0}/8 · sell value ×${fmtM(Math.pow(1.5,G.appr|0))} now`:it.id==='bag'?`storage is ${fmt(bagCap())} · ${G.bagUp|0}/60`:it.b?it.d.replace(/\d[\d,]* rolls/,m=>fmt(buffLen(+m.split(' ')[0].replace(/,/g,'')))+' rolls'):it.d,tier:it.t,btn})}).join('')+'</div>'}
  else if(S.tab==='gear'){
   h+=slotsHTML()+`<p class="note">gear: luck ×${fmtM(gearMult())}${gearRolls()?` · +${gearRolls()} rolls`:''}${gearSpin()?` · +${Math.round(gearSpin()*100)}% spin`:''}${gearSell()>1?` · sell ×${fmtM(gearSell())}`:''}</p>`;
   SLOTS.forEach(s=>{h+=`<div class="sect">${SLOTN[s]}</div><div class="list">`+GEAR.filter(g=>g.slot===s).map((g,k)=>{const own=G.owned[g.id],eq=G.equip[s]===g.id,p=gearPrice(g);
-   const btn=eq?`<button class="g-key buy" data-equip="${g.id}" aria-pressed="true">EQUIPPED</button>`:own?`<button class="g-key buy" data-equip="${g.id}">EQUIP</button>`:`<div class="bb"><button class="g-key g-key--primary buy${G.shards<p?' poor':''}" data-gear="${g.id}">${costHTML(p)}</button><button class="g-key buy craftb${canCraftGear(g)?'':' poor'}" data-cg="${g.id}">CRAFT</button></div>`;
+   const btn=eq?`<button class="g-key buy" data-equip="${g.id}" aria-pressed="true">EQUIPPED</button>`:own?`<button class="g-key buy" data-equip="${g.id}">EQUIP</button>`:`<div class="bb"><button class="g-key g-key--primary buy${G.shards<p?' poor':''}" data-gear="${g.id}">${costHTML(p)}</button><button class="g-key buy craftb${canCraftGear(g)?'':' poor'}" data-cg="${g.id}">CRAFT${gearP(g)<1?' · '+Math.round(cChance('g_'+g.id,gearP(g))*100)+'%':''}</button></div>`;
    const extra=g.rolls?` · +${g.rolls} roll${g.rolls>1?'s':''} per press`:g.spin?` · +${Math.round(g.spin*100)}% bonus spin`:g.sell>1?` · sell ×${fmtM(g.sell)}`:'';
    return card({k,tc:TIER[g.t],icon:ic(SLOTI[s],''),name:g.n,desc:`luck ×${g.m}${extra}<br><span class="crf">craft: ${fragCost(g)} fragments${coreCost(g)?' · '+coreCost(g)+' cores':''} · 20 ${ITEM[gMat(g)].n}</span>`,tier:g.t,btn})}).join('')+'</div>'})}
  else{h+=`<p class="note" style="margin-top:0">stardust comes from prestige. artifacts multiply luck · ${Math.min(G.artEq.length,artSlots())}/${artSlots()} slots · ×${fmtM(artMult())}</p><div class="sect">ARTIFACTS</div><div class="list">`+
@@ -1574,7 +1597,7 @@ function shopHTML(){
  return h}
 function bagHTML(){const cap=bagCap(),a=G.inv.alone|0;const items=POOL.filter(p=>G.inv[p.id]>0).concat(Object.values(MATS).filter(m=>G.inv[m.id]>0));
  const al=Object.entries(G.almost).filter(([,k])=>k>0).sort((x,y)=>ITEM[y[0]].o-ITEM[x[0]].o);
- return `<h2>BAG</h2><div class="meter"><span>ALONE STORAGE</span><span>${fmt(a)} / ${fmt(cap)}</span></div><div class="mbar${a>=cap?' full':''}"><i style="width:${Math.min(100,a/cap*100)}%"></i></div>
+ return `<h2>BAG</h2><div class="meter"><span>STORAGE · ALONE + DROPS</span><span>${fmt(usedStore())} / ${fmt(cap)}</span></div><div class="mbar${usedStore()>=cap?' full':''}"><i style="width:${Math.min(100,usedStore()/cap*100)}%"></i></div>
  <div class="sect">DROPS & MATERIALS</div><div class="inv">${G.inv.stays?`<div class="ir" style="--tc:#ff9cc0"><span class="rn holo-t">Someone Who Stays<small>FOREVER</small></span><span class="rc">×1</span><span></span></div>`:''}<div class="ir" style="--tc:${TIER.COMMON}"><span class="rn">Alone<small>COMMON</small></span><span class="rc">×${fmt(a)}</span><span></span></div>${items.map(d=>`<div class="ir" style="--tc:${TIER[d.t]}"><span class="rn">${d.n}<small>${d.t}</small></span><span class="rc">×${short(G.inv[d.id])}</span><span></span></div>`).join('')}</div>
  ${al.length?`<div class="sect">ALMOST</div><div class="inv">${al.map(([id,k])=>`<div class="ir" style="--tc:${TIER[ITEM[id].t]};opacity:.6"><span class="rn">${ITEM[id].n}<small>SLIPPED AWAY</small></span><span class="rc">×${short(k)}</span><span></span></div>`).join('')}</div>`:''}
  <div class="cap3"><button class="g-key g-key--gold" data-go="sell">SELL…</button><button class="g-key" data-go="gear">GEAR</button><button class="g-key" data-go="items">POTIONS</button></div>
@@ -1630,10 +1653,10 @@ function reqRows(r){const rows=[];
  (r.cond||[]).forEach(c=>{let ok,h;if(c[0]==='life'){ok=lf(c[1])>=c[2];h=short(lf(c[1]))+' / '+short(c[2])}else if(c[0]==='gs'){ok=(G.stats.gsMax|0)>=c[1];h=(G.stats.gsMax|0)+' / '+c[1]}else if(c[0]==='P'){ok=G.P>=c[1];h='P'+G.P+' / P'+c[1]}else if(c[0]==='opened'){ok=(G.stats.opened|0)>=c[1];h=(G.stats.opened|0)+' / '+c[1]}else{ok=(G.stats.bestChain|0)>=c[1];h='×'+(G.stats.bestChain|0)+' / ×'+c[1]}rows.push({t:c[3],h,ok})});
  return rows}
 const canCraft=r=>reqRows(r).every(x=>x.ok);
-function forgeHTML(){const tabs={celestial:CEL,holy:['HOLY'],godly:['GODLY']};let h=`<h2>FORGE</h2>${segHTML(Object.keys(tabs),S.ftab,'ftab')}<p class="note" style="margin-top:-4px">${S.ftab==='celestial'?'celestial roll counts add together, then multiply every other roll source.':S.ftab==='holy'?'holy relics bend the rules: slots, spin, chains.':'godly artifacts multiply everything — even rolls.'} forged items are kept forever.</p><div class="list">`;
+function forgeHTML(){const tabs={celestial:CEL,holy:['HOLY'],godly:['GODLY'],packs:[]};let h=`<h2>FORGE</h2>${segHTML(Object.keys(tabs),S.ftab,'ftab')}<p class="note" style="margin-top:-4px">${S.ftab==='potions'?'crafting can fail. a failed craft eats the materials and shards. every failure raises your next chance. potions are in the shard shop.':S.ftab==='celestial'?'celestial roll counts add together, then multiply every other roll source.':S.ftab==='holy'?'holy relics bend the rules: slots, spin, chains.':'godly artifacts multiply everything — even rolls.'}${S.ftab==='packs'?'':' forged items are kept forever.'}</p><div class="list">${S.ftab==='packs'?packCards():''}`;
  REC.filter(r=>tabs[S.ftab].includes(r.tier)).forEach((r,k)=>{const done=G.crafted[r.id],rows=reqRows(r),ok=rows.every(x=>x.ok);
   h+=`<div class="card holo one" style="--tc:${TIER[r.tier]};--k:${k}"><span class="hb"></span><span class="hi"></span><span class="sh"></span><div><div class="ct" style="margin:0 0 5px">${r.tier}</div><div class="cn" style="font-size:19px">${r.n}</div><div class="fx3" style="--tc:${TIER[r.tier]}">${recFx(r).split(' · ').map(x=>`<span>${x.toUpperCase()}</span>`).join('')}</div>
-  ${done?'<div class="pl" style="margin-top:12px;color:#8fe3c0">✓ FORGED</div>':`<div class="req">${rows.map(x=>`<div class="${x.ok?'ok':''}"><span>${x.t}</span><b>${x.h}</b></div>`).join('')}</div><button class="g-key ${r.tier==='GODLY'?'g-key--gold':'g-key--holo'}" style="width:100%;height:46px" data-craft="${r.id}"${ok?'':' disabled'}>FORGE</button>`}</div></div>`});
+  ${done?'<div class="pl" style="margin-top:12px;color:#8fe3c0">✓ FORGED</div>':`<div class="req">${rows.map(x=>`<div class="${x.ok?'ok':''}"><span>${x.t}</span><b>${x.h}</b></div>`).join('')}</div><button class="g-key ${r.tier==='GODLY'?'g-key--gold':'g-key--holo'}" style="width:100%;height:46px" data-craft="${r.id}"${ok?'':' disabled'}>FORGE${CP[r.id]<1?' · '+Math.round(cChance('r_'+r.id,CP[r.id])*100)+'%':''}</button>`}</div></div>`});
  return h+'</div>'}
 function codexHTML(){const all=[ALONE,...DRAW],found=all.filter(d=>lf(d.id)>0).length+(G.won?1:0),total=all.length+1;
  const cx=d=>{const has=lf(d.id)>0,alm=G.almost[d.id]|0;return `<div class="cx${has?'':' un'}" style="--tc:${TIER[d.t]}"><div class="n${d.holo&&has?' holo-t':''}">${has?d.n:'???'}</div><div class="k">${d.t}</div><div class="c">${has?'×'+short(lf(d.id)):'1 in '+oneIn(qOf(d))}${alm?`<small>almost ×${short(alm)}</small>`:''}</div></div>`};
@@ -1661,7 +1684,7 @@ function bought(btn,cols){burstEl(btn,26,cols);checkAch();hud();save();const car
 function giveBuff([k,m,n]){const len=buffLen(n),cur=G.buffs[k];if(cur&&cur.left>0&&cur.m>m)return false;if(cur&&cur.left>0&&cur.m===m)cur.left+=len;else G.buffs[k]={m,left:len};return true}
 function buyItem(id,btn){const it=SHOP.find(x=>x.id===id),p=shopPrice(it);
  if(it.b){const cur=G.buffs[it.b[0]];if(cur&&cur.left>0&&cur.m>it.b[1]){no(btn,'a stronger potion is active');return}}
- if(it.pack&&storageFull())return no(btn,'storage full — sell first');if(it.id==='appr'&&(G.appr|0)>=8)return no(btn,'maxed');
+ if(it.id==='bag'&&(G.bagUp|0)>=60)return no(btn,'maxed');if(it.pack&&storageFull())return no(btn,'storage full — sell first');if(it.id==='appr'&&(G.appr|0)>=8)return no(btn,'maxed');
  if(!pay(p,btn))return;
  if(it.id==='auto')G.autoOwned=true;else if(it.id==='appr')G.appr=(G.appr|0)+1;
  else if(it.b){giveBuff(it.b);pop(`<div class="pl">${it.n.toUpperCase()}</div><div class="pb">${it.b[0]==='spin'?'+'+it.b[1]*100+'%':'×'+fmtM(it.b[1])}</div><div class="pl">${fmt(G.buffs[it.b[0]].left)} ROLLS</div>`,1100)}
@@ -1696,7 +1719,23 @@ async function prestige(btn){if(G.level<lvCap()||S.ended)return;if(!S.confirmP){
  S.confirmP=false;closeSheet();checkAch();save(true);hud();raysOn('gold');shake();
  pop(`<div class="pl">PRESTIGE</div><div class="pb gold">P${G.P}</div><div class="pl">LUCK ×${fmtM(prestMult())} · +${gain} STARDUST · CAP LV ${lvCap()}</div>`,2600);
  for(let i=0;i<3;i++){burst(innerWidth/2,innerHeight*.45,36,['#9ad0ff','#b48cff','#ff9cc0','#ffc861']);await wait(260)}await wait(1700);raysOff();await blessPick();if([5,10,15].includes(G.P)&&!(G.ascd||{})[G.P]){G.ascd=G.ascd||{};G.ascd[G.P]=1;await ascendCut();hud()}}
-function craft(id,btn){const r=REC.find(x=>x.id===id);if(!canCraft(r))return no(btn,'missing requirements');
+const CP={c1:.6,c2:.5,c3:.4,s1:.3,s2:.25,s3:.2,a1:.25,a2:.18,a3:.12,h1:.15,h2:.12,h3:.1,o1:.1,o2:.07,o3:.05};
+const GP=[1,1,1,1,.6,.45,.3,.2];const gearP=g=>GP[g.tier]||1;
+const cChance=(k,p)=>Math.min(.95,p*(1+.5*(((G.cfail||{})[k])|0)));
+const cFail=(k,reset)=>{G.cfail=G.cfail||{};if(reset)delete G.cfail[k];else G.cfail[k]=(G.cfail[k]|0)+1};
+function craftRoll(p,label){return new Promise(async res=>{const ok=Math.random()<p,N=64,T=52,W=84,cells=[];for(let i=0;i<N;i++)cells.push(i===T?ok:Math.random()<p);
+ const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(6,4,14,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:12px';
+ ov.innerHTML=`<div style="font-size:12px;letter-spacing:.2em;opacity:.75">${label} · ${Math.round(p*100)}% TO SUCCEED</div><div style="position:relative;width:min(92vw,520px);height:96px;overflow:hidden;border:1px solid #ffffff22;border-radius:12px;background:#0d0a1a"><div class="crR" style="display:flex;position:absolute;left:0;top:8px;transform:translateX(0);transition:transform 4.2s cubic-bezier(.12,.7,.1,1)">${cells.map(c=>`<div style="flex:none;width:${W-6}px;height:80px;margin:0 3px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;background:${c?'linear-gradient(#1f6b4a,#123d2b)':'linear-gradient(#6b1f2a,#3d1219)'};border:1px solid ${c?'#4ade80':'#f87171'}">${c?'SUCCESS':'FAIL'}</div>`).join('')}</div><div style="position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#ffc861;box-shadow:0 0 12px #ffc861"></div></div><div class="crT" style="font-size:20px;font-weight:800;min-height:28px"></div>`;
+ document.body.appendChild(ov);const strip=ov.querySelector('.crR'),box=strip.parentElement;await wait(80);
+ strip.style.transform=`translateX(${box.clientWidth/2-(T*W+W/2+(Math.random()*40-20))}px)`;await wait(4500);
+ const tt=ov.querySelector('.crT');tt.textContent=ok?'SUCCESS':'FAILED';tt.style.color=ok?'#4ade80':'#f87171';if(ok)snd('buy');await wait(1100);ov.remove();res(ok)})}
+async function craft(id,btn){const r=REC.find(x=>x.id===id);if(!r||!canCraft(r))return no(btn,'missing requirements');if(S.crafting)return;
+ const k='r_'+id,p=cChance(k,CP[id]||1);if(p>=1)return craftOK(id,btn);
+ S.crafting=true;const ok=await craftRoll(p,r.n.toUpperCase());S.crafting=false;
+ if(ok){cFail(k,1);return craftOK(id,btn)}
+ for(const m in (r.mats||{}))G.inv[m]=Math.max(0,(G.inv[m]|0)-matCost(r.mats[m]));G.shards=Math.max(0,G.shards-(r.shards||0));G.stats.spent=(G.stats.spent||0)+(r.shards||0);cFail(k);
+ toast(`forge failed — materials and shards lost · next try ${Math.round(cChance(k,CP[id])*100)}%`);hud();save();if(S.sheet)renderSheet()}
+function craftOK(id,btn){const r=REC.find(x=>x.id===id);if(!canCraft(r))return no(btn,'missing requirements');
  for(const m in (r.mats||{}))G.inv[m]-=matCost(r.mats[m]);G.shards-=r.shards||0;G.dust-=r.dust||0;(r.gear||[]).forEach(g=>{delete G.owned[g];SLOTS.forEach(s=>{if(G.equip[s]===g)G.equip[s]=null})});(r.arts||[]).forEach(a=>{delete G.arts[a];G.artEq=G.artEq.filter(x=>x!==a)});
  G.crafted[id]=1;closeSheet();checkAch();save(true);hud();raysOn(r.tier==='GODLY'||r.tier==='SUPREME'?'gold':r.tier==='HOLY'?'rose':'');shake();
  pop(`<div class="pl">${r.tier} ${r.tier==='HOLY'?'RELIC':'ARTIFACT'} FORGED</div><div class="ps" style="color:${TIER[r.tier]}">${r.n}</div><div class="pl">${recFx(r).toUpperCase()}</div>`,3000);
@@ -1721,7 +1760,9 @@ async function claimDaily(btn){if(!dailyReady())return;const di=dailyDay(),r=DAI
   G.inv.alone=Math.min(bagCap(),(G.inv.alone|0)+1);G.tickets+=1;res.innerHTML='<div style="text-align:center;margin-top:12px"><div class="ps">Alone</div><div class="pl">… AND 1 TICKET. WE’RE NOT MONSTERS.</div></div>'}
  else{if(r.s)G.shards+=r.s*(1+G.P)*(1+eff('reward')/100);if(r.t)G.tickets+=r.t;if(r.d)G.dust+=r.d;if(r.b)giveBuff(r.b);burstEl(btn,30,['#ffc861','#fff'])}
  checkAch();hud();save();setTimeout(()=>{if(S.sheet==='daily')renderSheet()},r.box?2600:500)}
-function claimMail(id,btn){const m=G.mail.find(x=>x.id===+id);if(!m||m.claimed)return;m.claimed=true;G.shards+=m.rew.s||0;G.tickets+=m.rew.t||0;G.dust+=m.rew.d||0;G.stats.opened=(G.stats.opened|0)+1;burstEl(btn,26,['#ffc861','#fff']);checkAch();hud();save();renderSheet()}
+function claimMail(id,btn){const m=G.mail.find(x=>x.id===+id);if(!m||m.claimed)return;
+ if(m.rew.a){const space=Math.max(0,bagCap()-usedStore());if(space<1){no(btn,'bag is full — sell your Alone first');return}const k=Math.min(space,m.rew.a);G.inv.alone=(G.inv.alone|0)+k;m.rew.a-=k;if(m.rew.a>0){toast(`took ${fmt(k)} · ${fmt(m.rew.a)} still in the mail`);hud();save();renderSheet();return}}
+ m.claimed=true;G.shards+=m.rew.s||0;G.tickets+=m.rew.t||0;G.dust+=m.rew.d||0;G.stats.opened=(G.stats.opened|0)+1;burstEl(btn,26,['#ffc861','#fff']);checkAch();hud();save();renderSheet()}
 
 /* ================= dev mode (until it ships) ================= */
 let DEV=false;try{localStorage.removeItem('rfl_dev')}catch(e){}
@@ -1941,7 +1982,7 @@ function passHTML(){const tier=passTier(),xp=(G.passXp|0)%PASSN,d=new Date(),end
 function passClaim(t,btn){const f=PASSF(t);if(passTier()<t||G.passClaim[t])return;G.passClaim[t]=1;
  if(f.s)G.shards+=f.s;if(f.t)G.tickets+=f.t;if(f.b)giveBuff(f.b);if(f.alone)G.inv.alone=Math.min(bagCap(),(G.inv.alone|0)+f.alone);if(f.d)G.dust+=f.d;
  snd('buy');burstEl(btn,20,['#ffc861','#fff']);checkAch();hud();save();renderSheet()}
-const PAWN=[{id:'pw1',n:'1 Just Friends',cost:{alone:1000},go:()=>{G.inv.friends=(G.inv.friends|0)+1}},{id:'pw2',n:'1 wheel ticket',cost:{read:50},go:()=>{G.tickets++}},{id:'pw3',n:'1 stardust',cost:{flag:10},go:()=>{G.dust++}}];
+const PAWN=[{id:'pw1',n:'1 Just Friends',cost:{alone:1000},go:()=>{G.inv.friends=(G.inv.friends|0)+1}}];
 function themHTML(){const mins=1+(Date.now()/60000|0)%9;const dms=G.dms||[];
  return `<h2>THEM</h2><div class="them"><div class="tfig"><svg viewBox="0 0 60 124"><use href="#${partnerG()==='female'?'woman':'man'}" fill="currentColor"/></svg></div><div><div class="cn" style="font-size:22px">them</div><div class="tstat"><i></i>online ${mins}m ago</div><div class="cd">not looking for anything serious. or you.</div></div></div>
  <div class="chat" id="chat">${dms.slice(-12).map((m,i,a)=>`<div class="msg">${esc(m.t)}<small>${i===a.length-1?'seen':'delivered'}</small></div>`).join('')}<div class="typing" id="typing" hidden><span></span><span></span><span></span></div></div>
@@ -1955,8 +1996,11 @@ function fpTick(n){G.fp=G.fp||{left:50,cap:50};G.fp.left-=n;if(G.fp.left<=0){G.f
 function mailVars(){const disc=POOL.slice(0,-1).filter(p=>lf(p.id)>0),al=Object.entries(G.almost||{}).filter(([,k])=>k>0).sort((a,b)=>ITEM[b[0]].o-ITEM[a[0]].o);
  return{name:P?P.name:'you',bot:pick(NAMES),alone:short(lf('alone')),rolls:short(G.rolls),luck:'×'+fmtM(luck()),level:G.level,item:disc.length?disc.sort((a,b)=>b.o-a.o)[0].n:'Ghosted',almost:al.length?ITEM[al[0][0]].n:'Soulmate',streak:G.daily.streak|0,rank:fmt(1284019+(G.rolls%99991))}}
 const fillT=(s,v)=>s.replace(/\{(\w+)\}/g,(_,k)=>v[k]??'');
+function parcel(n){n=Math.floor(n);if(!(n>0))return;G.mail=G.mail||[];let m=G.mail.find(x=>x.ovf&&!x.claimed);
+ if(m){m.rew.a+=n}else{G.mailSeq=(G.mailSeq|0)+1;G.mail.push({id:G.mailSeq,from:'Lost & Found',subj:'your bag was full',body:'these Alone didn’t fit. they waited for you. (they always do.) make room, then claim them.',rew:{a:n},ovf:1,read:false,claimed:false});
+  if(G.mail.length>30){const i=G.mail.findIndex(x=>!x.ovf);G.mail.splice(i<0?0:i,1)}toast('✉ overflow Alone sent to your mail')}}
 function sendLetter(L,rew){const v=mailVars();G.mailSeq++;const s=Math.round((40+G.level*25)*(1+G.P*.5)*(1+eff('reward')/100));
- G.mail.push({id:G.mailSeq,from:fillT(L[0],v),subj:fillT(L[1],v),body:fillT(L[2],v),rew:rew||(G.mailSeq%3===0?{t:1,s}:G.mailSeq%5===0?{d:1,s}:{s}),read:false,claimed:false});if(G.mail.length>30)G.mail.shift();toast('✉ new letter: '+fillT(L[1],v))}
+ G.mail.push({id:G.mailSeq,from:fillT(L[0],v),subj:fillT(L[1],v),body:fillT(L[2],v),rew:rew||(G.mailSeq%3===0?{t:1,s}:G.mailSeq%5===0?{d:1,s}:{s}),read:false,claimed:false});if(G.mail.length>30){const i=G.mail.findIndex(x=>!x.ovf);G.mail.splice(i<0?0:i,1)}toast('✉ new letter: '+fillT(L[1],v))}
 function mailCheck(){if(!G.mailOrder||!G.mailOrder.length){G.mailOrder=LORE5.map((_,i)=>i).sort(()=>Math.random()-.5)}
  while(G.rolls>=G.mailNext){G.mailNext=Math.round(G.mailNext*1.5+60);sendLetter(LORE5[G.mailOrder.shift()]);if(!G.mailOrder.length)G.mailOrder=LORE5.map((_,i)=>i).sort(()=>Math.random()-.5)}
  if(lf('toxic')&&!G.stats.mtoxic){G.stats.mtoxic=1;sendLetter(EVL.toxic)}}
@@ -2028,10 +2072,14 @@ const mstackMult=()=>(G.mstack||[]).reduce((a,x)=>a*(x.left>0?x.m:1),1);
 const debMult=()=>G.debuff&&G.debuff.left>0?G.debuff.m:1;
 function pushStack(n,m,left){G.mstack=G.mstack||[];G.mstack.push({n,m,left})}
 function luckBase(){if(S.ended)return 0;if(S.luckOverride)return S.luckOverride;const p=luckParts();let v=1+p.skill;for(const k of ['web','gear','art','prest','pt','cel','holy','godly','det','bless','asc','apt','sets'])v*=p[k];return v}
-const storageFull=()=>!pv('pw2')&&(G.inv.alone|0)>=bagCap();
+const storageFull=()=>usedStore()>=bagCap();
 const fragCost=g=>Math.ceil(6*Math.pow(2.3,g.tier)),coreCost=g=>g.tier>=4?(g.tier-3)*3:0,gMat=g=>['unmatch','friendz','orbit','park','blind','college','catfish','played'][g.tier];
 function canCraftGear(g){return (G.inv.frag|0)>=fragCost(g)&&(G.inv.core|0)>=coreCost(g)&&(G.inv[gMat(g)]|0)>=20}
-function craftGear(id,btn){const g=GEAR.find(x=>x.id===id);if(!canCraftGear(g))return no(btn,`needs ${fragCost(g)} fragments${coreCost(g)?`, ${coreCost(g)} cores`:''}, 20 ${ITEM[gMat(g)].n}`);
+async function craftGear(id,btn){const g=GEAR.find(x=>x.id===id);if(!g||!canCraftGear(g)||gearP(g)>=1)return craftGearOK(id,btn);if(S.crafting)return;
+ const k='g_'+id,p=cChance(k,gearP(g));S.crafting=true;const ok=await craftRoll(p,g.n.toUpperCase());S.crafting=false;
+ if(ok){cFail(k,1);return craftGearOK(id,btn)}
+ G.inv.frag-=fragCost(g);G.inv.core=Math.max(0,(G.inv.core|0)-coreCost(g));G.inv[gMat(g)]-=20;cFail(k);toast(`craft failed — materials lost · next try ${Math.round(cChance(k,gearP(g))*100)}%`);hud();save();if(S.sheet)renderSheet()}
+function craftGearOK(id,btn){const g=GEAR.find(x=>x.id===id);if(!canCraftGear(g))return no(btn,`needs ${fragCost(g)} fragments${coreCost(g)?`, ${coreCost(g)} cores`:''}, 20 ${ITEM[gMat(g)].n}`);
  G.inv.frag-=fragCost(g);G.inv.core-=coreCost(g);G.inv[gMat(g)]-=20;G.owned[id]=1;const cur=gearOf(g.slot);if(!cur||cur.m<g.m)G.equip[g.slot]=id;G.stats.crafted=(G.stats.crafted|0)+1;snd('buy');bought(btn,['#8fe3c0','#fff','#ffc861'])}
 
 /* --- world rank: last of everyone alive, sliding further every second --- */
@@ -2240,8 +2288,11 @@ function offline(){if(!P||!G.seen||S.ended||S.boss||G.lastRoll||G.phase!=='play'
   pop(`<div class="pl">WHILE YOU WERE GONE</div><div class="ps" style="color:#ff9cc0">${fmt(n)} rolls</div><div class="pm">all True Love. they waited.</div>`,4200);checkAch();hud();save();return}
  const o={c:{alone:n},spins:n,done:n,petals:0,aphShards:0,glitch:0,refused:0,frag:0,core:0,almost:0,bestChain:1,best:ALONE,lure:null,swl:false};
  const res=apply(o)||{};G.meta.offT=(G.meta.offT||0)+n;
- const lost=res.lost|0;pop(`<div class="pl">WHILE YOU WERE GONE · ${hms(away)}</div><div class="ps">${fmt(n)} rolls</div><div class="pm">all Alone.${lost?` storage full: ${fmt(lost)} didn’t fit.`:''}</div>`,4200);checkAch();hud();save()}
+ const lost=res.lost|0;pop(`<div class="pl">WHILE YOU WERE GONE · ${hms(away)}</div><div class="ps">${fmt(n)} rolls</div><div class="pm">all Alone.${lost?` bag full: ${fmt(lost)} Alone sent to your mail.`:''}</div>`,4200);checkAch();hud();save()}
 setInterval(()=>{if(document.visibilityState==='visible'&&P)G.seen=Date.now()},5000);
+/* Auto-Sell perk: sells the whole Alone bag every 30 seconds */
+S.asAt=Date.now()+30000;
+setInterval(()=>{if(!P||!pv('pw2')||S.ended||S.boss||G.phase==='dead')return;const now=Date.now();if(now<S.asAt)return;S.asAt=now+30000;const n=G.inv.alone|0;if(n<1)return;G.inv.alone=0;const got=n*sellVal(ALONE);G.shards+=got;G.meta.soldT=(G.meta.soldT||0)+got;toast(`auto-sold ${short(n)} Alone · +${short(got)} shards`);hud();save()},1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&P)setTimeout(offline,400);else if(P){G.seen=Date.now();save(true)}});
 setTimeout(()=>{if(P&&!$('#acct').classList.contains('on'))offline();else if(P)G.seen=Date.now()},1800);
 
@@ -2395,7 +2446,7 @@ for(const id in SB)$('#'+id).onclick=()=>openSheet(SB[id]);
 $('#prev').onclick=()=>browse(-1);$('#next').onclick=()=>browse(1);
 $('#shBg').onclick=closeSheet;$('#shX').onclick=closeSheet;$('#gift').onclick=openGift;$('#omc').onclick=newGame;
 $('#shC').addEventListener('click',e=>{{const wn=e.target.closest('[data-wn]');if(wn){S.wsel=wn.dataset.wn;const w=$('#webw'),sl=w.scrollLeft,stp=w.scrollTop;renderSheet();const w2=$('#webw');w2.scrollLeft=sl;w2.scrollTop=stp;return}}const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(S.sheet==='profile'&&profileClick(b))return;if(d.wup)return webUp(d.wup);if(d.wz!==undefined){if(d.wz==='0'){webCenter();return}S.zoom=Math.max(.5,Math.min(2.2,S.zoom+(+d.wz)*.2));renderSheet();setTimeout(webCenter,20);return}
+ if(S.sheet==='profile'&&profileClick(b))return;if(d.wup)return webUp(d.wup);if(d.pcraft)return craftPack(d.pcraft,b);if(d.wz!==undefined){if(d.wz==='0'){webCenter();return}S.zoom=Math.max(.5,Math.min(2.2,S.zoom+(+d.wz)*.2));renderSheet();setTimeout(webCenter,20);return}
  if(d.more){if(d.more==='snd'){P.sound=!P.sound;profSave();if(P.sound)snd('good');renderSheet();return}S.sheet=d.more;S.confirmDel=false;renderSheet();$('#sheet').scrollTop=0;if(d.more==='share')shPrep();if(d.more==='them')setTimeout(themTyping,1500);return}
  if(d.mer)return merBuy(d.mer,b);if(d.cg)return craftGear(d.cg,b);if(d.sv)return svAct(d.sv,b);if(d.sh)return shAct(d.sh,b);if(d.rt||d.lbb||d.lbh||d.lbs)return lbAct(d,b);if(d.dc!==undefined)return dcClaim(+d.dc,b);if(d.apt)return aptBuy(d.apt,b);if(d.pass)return passClaim(+d.pass,b);if(d.trade!==undefined)return tradeTry(+d.trade,b);
  if(d.pawn){const o=PAWN.find(x=>x.id===d.pawn);if(!costOK(o.cost))return no(b,'not enough');payCostM(o.cost);o.go();snd('buy');burstEl(b,16,['#8fe3c0','#fff']);hud();save();renderSheet();return}
