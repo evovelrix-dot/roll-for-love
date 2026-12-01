@@ -436,6 +436,7 @@ body.g3 #fx .bars{opacity:1}
 @keyframes roll{0%{transform:translateY(60svh)}100%{transform:translateY(-90svh)}}
 
 /* dev */
+#devB[hidden]{display:none!important}
 #devB{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:39;--k-top:#ffb0c8;--k-bot:#ff6f9f;--k-skirt:#8a1f45;--k-ring:#3a0a1c;--k-edge:#fffa;color:#2a0614;font-weight:800}
 .devg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .devg .g-key{height:44px;font-size:10.5px;letter-spacing:.06em;white-space:normal;line-height:1.15;text-align:center}
@@ -518,6 +519,7 @@ body.left #wx,body.won #wx{display:none}
 /* web */
 .webw{position:relative;height:min(56svh,520px);overflow:auto;border-radius:16px;background:radial-gradient(circle at center,#0f1a35,#05070d 70%);box-shadow:inset 0 0 0 1px #ffffff12,inset 0 0 60px #000;overscroll-behavior:contain}
 .webw svg{display:block;margin:0 auto}
+.webw{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.webw.drag{cursor:grabbing}.webw.drag .wn{cursor:grabbing}
 .wl{stroke:#ffffff14;stroke-width:3}
 .wl.av{stroke:#ffffff45;stroke-dasharray:8 8;animation:flow 1.2s linear infinite}
 .wl.lit{stroke:var(--c);stroke-width:5;stroke-dasharray:16 10;filter:drop-shadow(0 0 6px var(--c));animation:flow .8s linear infinite}
@@ -1805,7 +1807,7 @@ function webHTML(){const free=pointsFree(),z=S.zoom,sel=S.wsel&&WN[S.wsel];
  <div class="webw" id="webw"><svg viewBox="-640 -640 1280 1280" style="width:${Math.round(1150*z)}px;height:${Math.round(1150*z)}px">${l}${lbl}${g}</svg></div>
  <div class="wz"><button class="g-key" data-wz="-1">−</button><button class="g-key" data-wz="0">CENTER</button><button class="g-key" data-wz="1">+</button></div>
  ${sel?`<div class="card two wdet" style="--tc:${sel.col}"><span class="sh"></span><div class="cap" style="--tc:${sel.col}">${ic(sel.ic,'')}</div><div><div class="ct" style="margin:0 0 4px">${sel.b>=0?WEBB[sel.b][0]:'CORE'}${sel.key?' · KEYSTONE':''} · ${wv(sel.id)}/${sel.max}</div><div class="cn">${sel.n}</div><div class="cd">${FXD[sel.t](sel.v)} per rank${wAvail(sel.id)?'':' · locked: light a connected node first'}</div>
-  <button class="g-key g-key--primary" style="width:100%;height:42px;margin-top:10px" data-wup="${sel.id}"${wAvail(sel.id)&&wv(sel.id)<sel.max&&free>=sel.c?'':' disabled'}>${wv(sel.id)>=sel.max?'MAXED':`UPGRADE · ${sel.c} PT`}</button></div></div>`:'<p class="note">tap a node. light it, and its neighbours open up. the web is yours.</p>'}`}
+  <button class="g-key g-key--primary" style="width:100%;height:42px;margin-top:10px" data-wup="${sel.id}"${wAvail(sel.id)&&wv(sel.id)<sel.max&&free>=sel.c?'':' disabled'}>${wv(sel.id)>=sel.max?'MAXED':`UPGRADE · ${sel.c} PT`}</button></div></div>`:'<p class="note">drag the web to move it · pinch or ctrl+scroll to zoom. tap a node. light it, and its neighbours open up. the web is yours.</p>'}`}
 function webCenter(){const w=$('#webw');if(w){w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=(w.scrollHeight-w.clientHeight)/2}}
 function webUp(id){const n=WN[id];if(!n||!wAvail(id)){toast('light a connected node first');return}if(wv(id)>=n.max){toast('maxed');return}if(pointsFree()<n.c){toast('not enough skill points');return}
  G.skills[id]=wv(id)+1;snd('level');checkAch();hud();save();const w=$('#webw'),sl=w?w.scrollLeft:0,stp=w?w.scrollTop:0;renderSheet();const w2=$('#webw');if(w2){w2.scrollLeft=sl;w2.scrollTop=stp}
@@ -2388,7 +2390,7 @@ for(const id in SB)$('#'+id).onclick=()=>openSheet(SB[id]);
 $('#prev').onclick=()=>browse(-1);$('#next').onclick=()=>browse(1);
 $('#shBg').onclick=closeSheet;$('#shX').onclick=closeSheet;$('#gift').onclick=openGift;$('#omc').onclick=newGame;
 $('#shC').addEventListener('click',e=>{{const wn=e.target.closest('[data-wn]');if(wn){S.wsel=wn.dataset.wn;const w=$('#webw'),sl=w.scrollLeft,stp=w.scrollTop;renderSheet();const w2=$('#webw');w2.scrollLeft=sl;w2.scrollTop=stp;return}}const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(S.sheet==='profile'&&profileClick(b))return;if(d.wup)return webUp(d.wup);if(d.wz!==undefined){if(d.wz==='0'){webCenter();return}S.zoom=Math.max(.6,Math.min(1.8,S.zoom+(+d.wz)*.2));renderSheet();setTimeout(webCenter,20);return}
+ if(S.sheet==='profile'&&profileClick(b))return;if(d.wup)return webUp(d.wup);if(d.wz!==undefined){if(d.wz==='0'){webCenter();return}S.zoom=Math.max(.5,Math.min(2.2,S.zoom+(+d.wz)*.2));renderSheet();setTimeout(webCenter,20);return}
  if(d.more){if(d.more==='snd'){P.sound=!P.sound;profSave();if(P.sound)snd('good');renderSheet();return}S.sheet=d.more;S.confirmDel=false;renderSheet();$('#sheet').scrollTop=0;if(d.more==='share')shPrep();if(d.more==='them')setTimeout(themTyping,1500);return}
  if(d.mer)return merBuy(d.mer,b);if(d.cg)return craftGear(d.cg,b);if(d.sv)return svAct(d.sv,b);if(d.sh)return shAct(d.sh,b);if(d.rt||d.lbb||d.lbh||d.lbs)return lbAct(d,b);if(d.dc!==undefined)return dcClaim(+d.dc,b);if(d.apt)return aptBuy(d.apt,b);if(d.pass)return passClaim(+d.pass,b);if(d.trade!==undefined)return tradeTry(+d.trade,b);
  if(d.pawn){const o=PAWN.find(x=>x.id===d.pawn);if(!costOK(o.cost))return no(b,'not enough');payCostM(o.cost);o.go();snd('buy');burstEl(b,16,['#8fe3c0','#fff']);hud();save();renderSheet();return}
@@ -2400,6 +2402,35 @@ $('#shC').addEventListener('click',e=>{{const wn=e.target.closest('[data-wn]');i
  else if(d.static){if((G.inv.static|0)<1)return no(b);G.inv.static--;G.dust+=50;bump('#curD');burstEl(b,20,['#2de1ff','#b48cff']);hud();save();renderSheet()}
  else if(d.craft)craft(d.craft,b);else if(d.letter){S.letter=+d.letter;renderSheet();hud();save()}else if(d.back){S.letter=null;renderSheet()}else if(d.claim)claimMail(d.claim,b);
  else if(d.dev)devAct(d.dev,b);else if(b.id==='prest')prestige(b);else if(b.id==='spin')spin(b);else if(b.id==='dclaim')claimDaily(b);else if(b.id==='openOffer'){closeSheet();blessPick()}});
+/* skill tree: drag to pan (mouse/touch/pen) with momentum, pinch or ctrl+scroll to zoom */
+{const PT=new Map();let drag=null,pinch=null,moved=false,raf=0,blockClick=0;
+ const W=()=>document.getElementById('webw');
+ const clampZ=z=>Math.max(.5,Math.min(2.2,z));
+ function setZoom(z,cx,cy){const w=W();if(!w)return;const svg=w.querySelector('svg');z=clampZ(z);const old=S.zoom;if(!svg||z===old)return;
+  const r=w.getBoundingClientRect(),px=cx-r.left,py=cy-r.top,fx=(w.scrollLeft+px)/(1150*old),fy=(w.scrollTop+py)/(1150*old);
+  S.zoom=z;const sz=Math.round(1150*z)+'px';svg.style.width=sz;svg.style.height=sz;
+  w.scrollLeft=fx*1150*z-px;w.scrollTop=fy*1150*z-py}
+ const mk=(x,y,w)=>({x,y,sl:w.scrollLeft,st:w.scrollTop,vx:0,vy:0,lx:x,ly:y,lt:performance.now()});
+ document.addEventListener('pointerdown',e=>{const w=e.target.closest&&e.target.closest('#webw');if(!w||(e.pointerType==='mouse'&&e.button!==0))return;
+  cancelAnimationFrame(raf);PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(PT.size===1){moved=false;drag=mk(e.clientX,e.clientY,w)}
+  else if(PT.size===2){const [a,b]=[...PT.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:S.zoom};drag=null;moved=true;w.classList.add('drag')}});
+ addEventListener('pointermove',e=>{if(!PT.has(e.pointerId))return;const w=W();if(!w){PT.clear();drag=pinch=null;return}
+  PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&PT.size>=2){const [a,b]=[...PT.values()];setZoom(pinch.z*(Math.hypot(a.x-b.x,a.y-b.y)||1)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);return}
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!moved){if(Math.hypot(dx,dy)<6)return;moved=true;w.classList.add('drag')}
+  w.scrollLeft=drag.sl-dx;w.scrollTop=drag.st-dy;
+  const n=performance.now(),dt=Math.max(1,n-drag.lt);drag.vx=.7*drag.vx+.3*(e.clientX-drag.lx)/dt;drag.vy=.7*drag.vy+.3*(e.clientY-drag.ly)/dt;drag.lx=e.clientX;drag.ly=e.clientY;drag.lt=n});
+ const end=e=>{if(!PT.delete(e.pointerId))return;const w=W();
+  if(PT.size===0){if(w)w.classList.remove('drag');if(moved)blockClick=performance.now()+300;
+   if(drag&&moved&&w&&performance.now()-drag.lt<90){let vx=drag.vx,vy=drag.vy;
+    if(Math.hypot(vx,vy)>.05){const step=()=>{const w=W();if(!w)return;w.scrollLeft-=vx*16;w.scrollTop-=vy*16;vx*=.94;vy*=.94;if(Math.hypot(vx,vy)>.02)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}}
+   drag=pinch=null}
+  else if(PT.size===1&&w){pinch=null;const p=[...PT.values()][0];drag=mk(p.x,p.y,w)}};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ document.addEventListener('click',e=>{if(performance.now()<blockClick&&e.target.closest&&e.target.closest('#webw')){e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('wheel',e=>{const w=e.target.closest&&e.target.closest('#webw');if(!w||!(e.ctrlKey||e.metaKey))return;e.preventDefault();setZoom(S.zoom*Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false})}
 {let taps=0,tt;$('#title').addEventListener('click',()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;setDev(!DEV)}})}
 let typed='';
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||S.boss)return;if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
