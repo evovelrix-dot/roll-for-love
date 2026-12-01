@@ -949,7 +949,7 @@ const SHOP=[
  {id:'rp5',n:'Roll Potion ×5',d:'×5 rolls per press for 800 rolls',c:5e9,t:'CELESTIAL',b:['roll',5,800]},
  {id:'gr5',n:'Greed Potion ×5',d:'×5 sell value for 500 rolls',c:5e7,t:'LEGENDARY',b:['greed',5,500]},
  {id:'gr25',n:'Greed Potion ×25',d:'×25 sell value for 500 rolls',c:1e9,t:'ETERNAL',b:['greed',25,500]},
- {id:'bag',n:'+100 Storage',d:'+100 storage, for Alone and everything else',c:0,t:'UNCOMMON',icon:'i-bag'}];
+ {id:'bag',n:'+100 Storage',d:'+100 storage',c:0,t:'UNCOMMON',icon:'i-bag'}];
 const DUSTSHOP=[
  {id:'d_tix',n:'Ticket Bundle',d:'+5 wheel tickets',c:3,icon:'i-tix'},
  {id:'d_pot',n:'Potion of Delusion',d:'×1,000 luck for 250 rolls',c:30,icon:'i-flask',b:['luck',1000,250]},
@@ -1574,7 +1574,7 @@ function shopHTML(){
  let h=`<h2>SHOP</h2>${balHTML()}${segHTML(['sell','items','gear','stardust'],S.tab,'tab')}`;
  if(S.tab==='sell'){const cap=bagCap(),a=G.inv.alone|0,v=sellVal(ALONE);
   const mats=POOL.filter(p=>G.inv[p.id]>0).concat(G.inv.friends?[MATS.friends]:[]);
-  h+=`<div class="meter"><span>STORAGE · ALONE + DROPS</span><span>${fmt(usedStore())} / ${fmt(cap)}</span></div><div class="mbar${usedStore()>=cap?' full':''}"><i style="width:${Math.min(100,usedStore()/cap*100)}%"></i></div>
+  h+=`<div class="meter"><span>STORAGE</span><span>${fmt(usedStore())} / ${fmt(cap)}</span></div><div class="mbar${usedStore()>=cap?' full':''}"><i style="width:${Math.min(100,usedStore()/cap*100)}%"></i></div>
   <div class="cap3"><button class="g-key" data-sell="alone:100">SELL 100<small>+${short(Math.min(100,a)*v)}</small></button><button class="g-key g-key--gold" data-sell="alone:all">SELL ALL ALONE<small>+${short(a*v)}</small></button><button class="g-key g-key--rose" data-sell="everything">SELL EVERY DROP<small>keeps nothing</small></button></div>
   <p class="note">Alone is worth ${fmtM(v)} shard${v===1?'':'s'}. bad drops are worth more — and the forge needs them.</p><div class="inv">`+
   mats.map(d=>`<div class="ir" style="--tc:${TIER[d.t]}"><span class="rn">${d.n}<small>${ic('i-shard')} ${fmtM(sellVal(d))} EACH</small></span><span class="rc">×${short(G.inv[d.id])}</span><button class="g-key" data-sell="${d.id}:all">SELL ALL</button></div>`).join('')+'</div>'+(mats.length?'':'<p class="note">no bad drops yet. give it time. they always come.</p>')}
@@ -1597,7 +1597,7 @@ function shopHTML(){
  return h}
 function bagHTML(){const cap=bagCap(),a=G.inv.alone|0;const items=POOL.filter(p=>G.inv[p.id]>0).concat(Object.values(MATS).filter(m=>G.inv[m.id]>0));
  const al=Object.entries(G.almost).filter(([,k])=>k>0).sort((x,y)=>ITEM[y[0]].o-ITEM[x[0]].o);
- return `<h2>BAG</h2><div class="meter"><span>STORAGE · ALONE + DROPS</span><span>${fmt(usedStore())} / ${fmt(cap)}</span></div><div class="mbar${usedStore()>=cap?' full':''}"><i style="width:${Math.min(100,usedStore()/cap*100)}%"></i></div>
+ return `<h2>BAG</h2><div class="meter"><span>STORAGE</span><span>${fmt(usedStore())} / ${fmt(cap)}</span></div><div class="mbar${usedStore()>=cap?' full':''}"><i style="width:${Math.min(100,usedStore()/cap*100)}%"></i></div>
  <div class="sect">DROPS & MATERIALS</div><div class="inv">${G.inv.stays?`<div class="ir" style="--tc:#ff9cc0"><span class="rn holo-t">Someone Who Stays<small>FOREVER</small></span><span class="rc">×1</span><span></span></div>`:''}<div class="ir" style="--tc:${TIER.COMMON}"><span class="rn">Alone<small>COMMON</small></span><span class="rc">×${fmt(a)}</span><span></span></div>${items.map(d=>`<div class="ir" style="--tc:${TIER[d.t]}"><span class="rn">${d.n}<small>${d.t}</small></span><span class="rc">×${short(G.inv[d.id])}</span><span></span></div>`).join('')}</div>
  ${al.length?`<div class="sect">ALMOST</div><div class="inv">${al.map(([id,k])=>`<div class="ir" style="--tc:${TIER[ITEM[id].t]};opacity:.6"><span class="rn">${ITEM[id].n}<small>SLIPPED AWAY</small></span><span class="rc">×${short(k)}</span><span></span></div>`).join('')}</div>`:''}
  <div class="cap3"><button class="g-key g-key--gold" data-go="sell">SELL…</button><button class="g-key" data-go="gear">GEAR</button><button class="g-key" data-go="items">POTIONS</button></div>
